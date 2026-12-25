@@ -2,6 +2,8 @@ const express=require("express");
 const cors=require("cors");
 const dotenv=require("dotenv");
 dotenv.config();
+console.log("Node version:", process.version);
+console.log("NODE_OPTIONS:", process.env.NODE_OPTIONS);
 
 const app=express();
 const{Pool}=require("pg")
