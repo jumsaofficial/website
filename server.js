@@ -40,16 +40,30 @@ async function getAccessToken() {
         `${consumerKey}:${consumerSecret}`
     ).toString("base64");
 
-    const response = await axios.get(
-        "https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials",
-        {
-            headers: {
-                Authorization: `Basic ${credentials}`
+    try {
+        const response = await axios.get(
+            "https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials",
+            {
+                headers: {
+                    Authorization: `Basic ${credentials}`
+                }
             }
-        }
-    );
+        );
 
-    return response.data.access_token;
+        return response.data.access_token;
+
+    } catch (error) {
+        console.error("SAFARICOM OAUTH ERROR:", {
+            message: error.message,
+            code: error.code,
+            hostname: error.hostname,
+            causeCode: error.cause?.code,
+            causeMessage: error.cause?.message,
+            responseStatus: error.response?.status
+        });
+
+        throw error;
+    }
 }
 async function stkPush(phone, amount) {
     const token = await getAccessToken();
