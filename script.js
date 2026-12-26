@@ -1,3 +1,5 @@
+const API_URL = "https://jumsa-backend.onrender.com";
+
 const registrationForm = document.getElementById("registrationForm");
 
 if (registrationForm) {
@@ -8,38 +10,38 @@ if (registrationForm) {
         const student_type = document.getElementById("studentType").value;
         const phone_number = document.getElementById("phoneNumber").value;
 
+        const message = document.getElementById("registrationMessage");
+
         try {
-            const response = await fetch("http://localhost:3000/register-member", {
+            const response = await fetch(`${API_URL}/register-member`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    full_name: full_name,
-                    student_type: student_type,
-                    phone_number: phone_number
+                    full_name,
+                    student_type,
+                    phone_number
                 })
             });
 
             const data = await response.json();
 
-            const message = document.getElementById("registrationMessage");
+            message.textContent = data.message;
+            message.style.color = response.ok ? "green" : "red";
 
-message.textContent = data.message;
-
-if (response.ok) {
-    message.style.color = "green";
-    registrationForm.reset();
-} else {
-    message.style.color = "red";
-}
+            if (response.ok) {
+                registrationForm.reset();
+            }
 
         } catch (error) {
             console.error(error);
-            alert("Unable to connect to the server.");
+            message.textContent = "Unable to connect to the server.";
+            message.style.color = "red";
         }
     });
 }
+
 
 const ramadanForm = document.getElementById("ramadanForm");
 
@@ -56,15 +58,15 @@ if (ramadanForm) {
         message.textContent = "Processing your request...";
 
         try {
-            const response = await fetch("http://localhost:3000/pay-ramadan", {
+            const response = await fetch(`${API_URL}/pay-ramadan`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    full_name: full_name,
-                    phone_number: phone_number,
-                    amount: amount
+                    full_name,
+                    phone_number,
+                    amount
                 })
             });
 
@@ -84,6 +86,8 @@ if (ramadanForm) {
         }
     });
 }
+
+
 const sadaqahForm = document.getElementById("sadaqahForm");
 
 if (sadaqahForm) {
@@ -99,15 +103,15 @@ if (sadaqahForm) {
         message.textContent = "Processing your request...";
 
         try {
-            const response = await fetch("http://localhost:3000/pay-sadaqah", {
+            const response = await fetch(`${API_URL}/pay-sadaqah`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    full_name: full_name,
-                    amount: amount,
-                    phone_number: phone_number
+                    full_name,
+                    amount,
+                    phone_number
                 })
             });
 
