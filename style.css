@@ -251,23 +251,4 @@ body{
     font-weight: bold;
     text-align: center;
 }
-#bash{
-    color: #d4a900;
-    font-weight: bold;
-    font-size: 20px;
-    white-space: nowrap;
-    display: inline-block;
-    animation: jumsaMove 13s linear infinite;
-}
 
-
-
-@keyframes jumsaMove{
-    from{
-        transform: translateX(100vw);
-
-    }
-    to{
-        transform: translateX(-100%);
-    }
-}
