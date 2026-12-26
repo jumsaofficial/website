@@ -40,36 +40,23 @@ header h3{
     margin-top: 5px;
 
 }
-
-
-nav {
+nav{
     background-color: #064526;
     display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    flex-wrap: nowrap;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 10px;
-    padding: 12px 15px;
+    padding: 15px;
 
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    overflow-x: auto;
-    white-space: nowrap;
-}
-
-nav a {
+} 
+nav a{
     color: white;
     text-decoration: none;
-    padding: 8px 14px;
+    padding: 8px 14 px;
     border-radius: 5px;
-    font-weight: bold;
-    font-size: 15px;
-    flex-shrink: 0;
-}
 
-nav a:hover {
+}
+nav a:hover{
     background-color: #d4a900;
     color: #064526;
 }
@@ -217,7 +204,7 @@ button:hover {
 
     }
     nav{
-        flex-direction: row;
+        flex-direction: column;
         align-items: center;
 
     }
@@ -273,12 +260,4 @@ body{
 
 
 
-@keyframes jumsaMove{
-    from{
-        transform: translateX(100vw);
 
-    }
-    to{
-        transform: translateX(-100%);
-    }
-}
