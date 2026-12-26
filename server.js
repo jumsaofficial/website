@@ -10,11 +10,12 @@ const{Pool}=require("pg")
 const axios=require("axios");
 const consumerKey=process.env.CONSUMER_KEY;
 const consumerSecret=process.env.CONSUMER_SECRET;
-const db=new Pool({connectionString:
-    process.env.DATABASE_URL,ssl:{
-        rejectUnaothorized: false
+const db = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false
     }
-})
+});
 app.use(cors());
 app.use(express.json());
 app.get("/db-test", async (req, res)=>{try{
