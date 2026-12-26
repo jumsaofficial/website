@@ -1,6 +1,6 @@
 async function loadPaymentRecords() {
     try {
-        const response = await fetch("https://jumsa-backend.onrender.com");
+    const response = await fetch("https://jumsa-backend.onrender.com/payment-records");
 
         if (!response.ok) {
             throw new Error("Unable to load payment records.");
