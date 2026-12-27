@@ -306,12 +306,12 @@ body{
         align-items: center;
         width: 100%;
         box-sizing: border-box;
-        gap: 8px;
+        gap: 5px;
     }
 
     nav a {
-        width: 200px;
-        height: 45px;
+        width: 150px;
+        height: 32px;
         flex: none;
         white-space: nowrap;
         justify-content: center;
